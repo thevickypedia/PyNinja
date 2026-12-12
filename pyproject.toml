@@ -26,6 +26,7 @@ packages = [
     "pyninja.multifactor",
     "pyninja.features",
     "pyninja.executors",
+    "pyninja.scheduled",
     "pyninja.modules.templates.api",
     "pyninja.modules.templates.monitor",
 ]
