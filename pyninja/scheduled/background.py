@@ -1,6 +1,5 @@
 import asyncio
 import logging
-from collections.abc import Coroutine
 from datetime import datetime
 from typing import Callable, List, Tuple
 
@@ -10,31 +9,29 @@ from pyninja.scheduled import certs, disks
 LOGGER = logging.getLogger("uvicorn.default")
 
 
-async def runner(coro: Coroutine, now: datetime):
-    """Runs a coroutine object at a scheduled time.
+def bg_task_callback(task: asyncio.Task) -> None:
+    """Callback for background tasks.
 
     Args:
-        coro: Coroutine to run.
-        now: Current datetime object.
+        task: Takes the async task object as a parameter.
     """
-    LOGGER.info("Certificate expiry check scheduled at %s", now.strftime("%c"))
-    # Work is about to begin — shield it from cancellation
-    work = asyncio.create_task(coro)
-    # TODO: Do we really need a callback to handle task completion?
-    work.add_done_callback(lambda _: None)
+    name = task.get_name()
     try:
-        await asyncio.shield(work)
-    except asyncio.CancelledError:
-        LOGGER.warning("Shutdown requested during certificate check, waiting for completion...")
-        await work  # Let the coroutine run to completion
-        raise  # Then propagate CancelledError to exit the loop
+        result = task.result()
+        LOGGER.info("Background task [%s] completed successfully", name)
+        LOGGER.info(result)
+    except (asyncio.CancelledError, KeyboardInterrupt):
+        LOGGER.debug("Terminated due to event cancellation.")
+    except Exception as error:
+        LOGGER.exception(error)
+        LOGGER.error("Background task [%s] failed to finish", name)
 
 
 async def scheduler() -> None:
     """Runs scheduler every day at a specified time."""
     scheduled: List[Tuple[str, Callable]] = []
     if models.env.cert_scan:
-        scheduled.append((models.env.cert_scan.schedule, certs.monitor_expiry))
+        scheduled.append((models.env.cert_scan.schedule, certs.monitor_cert_expiry))
     if models.env.disk_health_schedule:
         scheduled.append((models.env.disk_health_schedule, disks.monitor_disk_health))
     if not scheduled:
@@ -53,6 +50,5 @@ async def scheduler() -> None:
             hour, minute = map(int, schedule.split(":"))
             if now.hour == hour and now.minute == minute:
                 LOGGER.info("Running scheduled task %s at %s", func.__name__, now)
-                task = asyncio.create_task(runner(func(), now))
-                # TODO: Add a callback to handle task completion
-                task.add_done_callback(lambda _: None)
+                task = asyncio.create_task(func(), name=func.__name__)
+                task.add_done_callback(bg_task_callback)

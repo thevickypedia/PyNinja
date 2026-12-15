@@ -70,7 +70,7 @@ async def udisk_reasons(drive: udisk.Disk) -> AsyncGenerator[str]:
         drive: udisk.Disk object.
 
     Yields:
-        AsyncGenerator[str]:
+        str:
         Yields strings with failure reasons for a given drive.
     """
     attrs = drive.Attributes
@@ -108,9 +108,9 @@ async def get_vulnerable_disks() -> AsyncGenerator[Dict[str, Any]]:
     Only disks with positive failure indicators are yielded.
     Missing or inaccessible SMART data is not itself a failure.
 
-    Returns:
+    Yields:
         Dict[str, Any]:
-        Generator of disk dictionaries with failure indicators.
+        Yields key-value pairs of vulnerable disks' information.
     """
     for drive in pyudisk.smart_metrics():
         if isinstance(drive, udisk.Disk):

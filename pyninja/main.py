@@ -11,8 +11,8 @@ from fastapi.routing import APIRoute
 
 from pyninja import startup, version
 from pyninja.executors import routers, squire
-from pyninja.scheduled import background
 from pyninja.modules import enums, exceptions, models, rate_limit
+from pyninja.scheduled import background
 
 LOGGER = logging.getLogger("uvicorn.default")
 LOGGER.addFilter(filter=squire.AddProcessName(process_name="PyNinjaAPI"))

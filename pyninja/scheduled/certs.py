@@ -1,5 +1,5 @@
-import platform
 import logging
+import platform
 from http import HTTPStatus
 from typing import List, Tuple
 
@@ -80,7 +80,7 @@ async def notifier(rows: List[Tuple[str, str, str, str]]) -> None:
         await ntfy.send(subject, f"{len(rows)} certificate(s) expired or nearing expiration")
 
 
-async def monitor_expiry() -> None:
+async def monitor_cert_expiry() -> None:
     """Check for certificates expiring within 10 days and log a warning if any are found."""
     response = await certificates.get_all_certificates(raw=False, ws_stream=False)
     if response.status_code == HTTPStatus.OK:
