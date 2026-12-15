@@ -3,9 +3,9 @@ import logging
 import platform
 from collections.abc import AsyncGenerator
 from typing import Any, Dict, List
-import pyudisk
 
-from pyudisk.models import udisk, smartctl
+import pyudisk
+from pyudisk.models import smartctl, udisk
 from pyudisk.util import k2f
 
 from pyninja.modules import models
@@ -15,6 +15,15 @@ LOGGER = logging.getLogger("uvicorn.default")
 
 
 async def smart_reasons(drive: smartctl.Disk) -> AsyncGenerator[str]:
+    """Get S.M.A.R.T state failure(s) for a drive.
+
+    Args:
+        drive: smartctl.Disk object.
+
+    Yields:
+        AsyncGenerator[str]:
+        Yields strings with failure reasons for a given drive.
+    """
     health = drive.nvme_smart_health_information_log
     smart_status = drive.smart_status
 
@@ -55,6 +64,15 @@ async def smart_reasons(drive: smartctl.Disk) -> AsyncGenerator[str]:
 
 
 async def udisk_reasons(drive: udisk.Disk) -> AsyncGenerator[str]:
+    """Get Udisk state failure(s) for a drive.
+
+    Args:
+        drive: udisk.Disk object.
+
+    Yields:
+        AsyncGenerator[str]:
+        Yields strings with failure reasons for a given drive.
+    """
     attrs = drive.Attributes
     if not attrs:
         return
@@ -182,6 +200,7 @@ async def notifier(report: List[Dict[str, Any]]) -> None:
 
 
 async def monitor_disk_health() -> None:
+    """Monitors disk health and notifies with a report."""
     if vulnerable := [item async for item in get_vulnerable_disks()]:
         LOGGER.warning("Vulnerable disks found: %s", vulnerable)
         await notifier(report=vulnerable)

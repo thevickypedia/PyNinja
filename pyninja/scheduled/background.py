@@ -2,7 +2,7 @@ import asyncio
 import logging
 from collections.abc import Coroutine
 from datetime import datetime
-from typing import List, Tuple, Callable
+from typing import Callable, List, Tuple
 
 from pyninja.modules import models
 from pyninja.scheduled import certs, disks
@@ -11,6 +11,12 @@ LOGGER = logging.getLogger("uvicorn.default")
 
 
 async def runner(coro: Coroutine, now: datetime):
+    """Runs a coroutine object at a scheduled time.
+
+    Args:
+        coro: Coroutine to run.
+        now: Current datetime object.
+    """
     LOGGER.info("Certificate expiry check scheduled at %s", now.strftime("%c"))
     # Work is about to begin — shield it from cancellation
     work = asyncio.create_task(coro)

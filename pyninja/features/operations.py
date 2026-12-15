@@ -2,8 +2,7 @@ import asyncio
 import logging
 import subprocess
 import time
-from datetime import timedelta
-from typing import Dict, List, Optional
+from typing import Callable, Dict, List, Optional
 
 import psutil
 
@@ -18,6 +17,7 @@ def default(name: str) -> Dict[str, str | int]:
     return {
         "PID": 0000,
         "Name": name,
+        "Status": "N/A",
         "CPU": "N/A",
         "Memory": "N/A",
         "Uptime": "N/A",
@@ -26,6 +26,15 @@ def default(name: str) -> Dict[str, str | int]:
         "Read I/O": "N/A",
         "Write I/O": "N/A",
     }
+
+
+def safe_metric(func: Callable) -> int | str | None:
+    """Execute a metric without allowing it to break other metrics."""
+    try:
+        return func()
+    except psutil.Error as error:
+        LOGGER.debug(error)
+        return None
 
 
 def get_process_info(proc: psutil.Process, process_name: str = None) -> Dict[str, str | int]:
@@ -39,33 +48,25 @@ def get_process_info(proc: psutil.Process, process_name: str = None) -> Dict[str
         Dict[str, str | int]:
         Returns a dictionary with process usage statistics.
     """
-    # I/O counters don't work on macOS
-    try:
-        io_counters = proc.io_counters()
-        read_io = squire.size_converter(io_counters.read_bytes)
-        write_io = squire.size_converter(io_counters.write_bytes)
-    except (AttributeError, psutil.AccessDenied) as error:
-        LOGGER.debug(error)
-        read_io, write_io = "N/A", "N/A"
-    try:
-        return {
-            "PID": proc.pid,
-            "Name": process_name or proc.name(),
-            "Status": proc.status(),
-            "CPU": f"{proc.cpu_percent(models.MINIMUM_CPU_UPDATE_INTERVAL):.2f}%",
-            # Resident Set Size
-            "Memory": squire.size_converter(proc.memory_info().rss),
-            "Uptime": squire.convert_seconds(
-                int(timedelta(seconds=int(time.time() - proc.create_time())).total_seconds())
-            ),
-            "Threads": proc.num_threads(),
-            "Open Files": len(proc.open_files()),
-            "Read I/O": read_io,
-            "Write I/O": write_io,
-        }
-    except psutil.Error as error:
-        LOGGER.debug(error)
-        return default(process_name or proc.name())
+    default_name = process_name or "N/A"
+    name = safe_metric(proc.name) or default_name
+    default_factory = default(name)
+    stats = {
+        "PID": proc.pid,
+        "Name": name,
+        "Status": safe_metric(proc.status),
+        "CPU": safe_metric(lambda: f"{proc.cpu_percent(models.MINIMUM_CPU_UPDATE_INTERVAL):.2f}%"),
+        "Memory": safe_metric(lambda: squire.size_converter(proc.memory_info().rss)),
+        "Uptime": safe_metric(lambda: squire.convert_seconds(int(time.time() - proc.create_time()))),
+        "Threads": safe_metric(proc.num_threads),
+        "Open Files": safe_metric(lambda: len(proc.open_files())),
+        "Read I/O": safe_metric(lambda: squire.size_converter(proc.io_counters().read_bytes)),
+        "Write I/O": safe_metric(lambda: squire.size_converter(proc.io_counters().write_bytes)),
+    }
+    for key, value in stats.items():
+        if value is None:
+            stats[key] = default_factory[key]
+    return stats
 
 
 def get_parent_process(processes: List[Dict[str, str]]) -> List[Dict[str, str]]:
