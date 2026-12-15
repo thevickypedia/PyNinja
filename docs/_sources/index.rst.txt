@@ -258,6 +258,20 @@ Routes
 ------
 .. automodule:: pyninja.monitor.routes
 
+PyNinja - Scheduled
+===================
+Background
+----------
+.. automodule:: pyninja.scheduled.background
+
+Certificates
+------------
+.. automodule:: pyninja.scheduled.certs
+
+Disks
+-----
+.. automodule:: pyninja.scheduled.disks
+
 Indices and tables
 ==================
 

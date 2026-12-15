@@ -1620,7 +1620,7 @@ one lowercase letter, and one safe character.</p>
 <p class="admonition-title">Note</p>
 <p>To generate a QR code, run one of the following:</p>
 <p><strong>Option 1: Python snippet</strong></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyninja</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pyninja</span>
 <span class="n">pyninja</span><span class="o">.</span><span class="n">otp</span><span class="o">.</span><span class="n">generate_qr</span><span class="p">(</span><span class="n">show_qr</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -2106,48 +2106,8 @@ Raises the HTTPStatus object with a status code to indicate MFA delivery.</p>
 </dd></dl>
 
 </section>
-<section id="module-pyninja.features.cert_expiration">
-<span id="cert-expiration"></span><h2>Cert Expiration<a class="headerlink" href="#module-pyninja.features.cert_expiration" title="Permalink to this heading">¶</a></h2>
-<dl class="py function">
-<dt class="sig sig-object py" id="pyninja.features.cert_expiration.scheduler">
-<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.features.cert_expiration.</span></span><span class="sig-name descname"><span class="pre">scheduler</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.features.cert_expiration.scheduler" title="Permalink to this definition">¶</a></dt>
-<dd><p>Schedule the certificate expiry check to run daily at a specified time.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="pyninja.features.cert_expiration.html_body">
-<span class="sig-prename descclassname"><span class="pre">pyninja.features.cert_expiration.</span></span><span class="sig-name descname"><span class="pre">html_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#pyninja.features.cert_expiration.html_body" title="Permalink to this definition">¶</a></dt>
-<dd><p>Construct the HTML body for the certificate expiry report email.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>rows</strong> – A list of tuples containing certificate details (name, expiry date, status, message).</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The HTML body for the certificate expiry report email.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="pyninja.features.cert_expiration.notifier">
-<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.features.cert_expiration.</span></span><span class="sig-name descname"><span class="pre">notifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.features.cert_expiration.notifier" title="Permalink to this definition">¶</a></dt>
-<dd><p>Notify the user about expiring certificates.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>rows</strong> – A list of tuples containing certificate details (name, expiry date, status, message).</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="pyninja.features.cert_expiration.monitor_expiry">
-<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.features.cert_expiration.</span></span><span class="sig-name descname"><span class="pre">monitor_expiry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.features.cert_expiration.monitor_expiry" title="Permalink to this definition">¶</a></dt>
-<dd><p>Check for certificates expiring within 10 days and log a warning if any are found.</p>
-</dd></dl>
-
+<section id="cert-expiration">
+<h2>Cert Expiration<a class="headerlink" href="#cert-expiration" title="Permalink to this heading">¶</a></h2>
 </section>
 <section id="id1">
 <h2>Certificates<a class="headerlink" href="#id1" title="Permalink to this heading">¶</a></h2>
@@ -2311,6 +2271,12 @@ Raises the HTTPStatus object with a status code to indicate MFA delivery.</p>
 <dt class="sig sig-object py" id="pyninja.features.operations.default">
 <span class="sig-prename descclassname"><span class="pre">pyninja.features.operations.</span></span><span class="sig-name descname"><span class="pre">default</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pyninja.features.operations.default" title="Permalink to this definition">¶</a></dt>
 <dd><p>Default values for processes and services.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.features.operations.safe_metric">
+<span class="sig-prename descclassname"><span class="pre">pyninja.features.operations.</span></span><span class="sig-name descname"><span class="pre">safe_metric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.features.operations.safe_metric" title="Permalink to this definition">¶</a></dt>
+<dd><p>Execute a metric without allowing it to break other metrics.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -3621,6 +3587,11 @@ Raises the HTTPStatus object with a status code to indicate MFA delivery.</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="pyninja.modules.models.EnvConfig.disk_health_schedule">
+<span class="sig-name descname"><span class="pre">disk_health_schedule</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#pyninja.modules.models.EnvConfig.disk_health_schedule" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="pyninja.modules.models.EnvConfig.max_connections">
 <span class="sig-name descname"><span class="pre">max_connections</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#pyninja.modules.models.EnvConfig.max_connections" title="Permalink to this definition">¶</a></dt>
 <dd></dd></dl>
@@ -4688,6 +4659,144 @@ that start with a dot (hidden files).</p>
 
 </section>
 </section>
+<section id="pyninja-scheduled">
+<h1>PyNinja - Scheduled<a class="headerlink" href="#pyninja-scheduled" title="Permalink to this heading">¶</a></h1>
+<section id="module-pyninja.scheduled.background">
+<span id="background"></span><h2>Background<a class="headerlink" href="#module-pyninja.scheduled.background" title="Permalink to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.background.bg_task_callback">
+<span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.background.</span></span><span class="sig-name descname"><span class="pre">bg_task_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">task</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Task</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.scheduled.background.bg_task_callback" title="Permalink to this definition">¶</a></dt>
+<dd><p>Callback for background tasks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>task</strong> – Takes the async task object as a parameter.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.background.scheduler">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.background.</span></span><span class="sig-name descname"><span class="pre">scheduler</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.scheduled.background.scheduler" title="Permalink to this definition">¶</a></dt>
+<dd><p>Runs scheduler every day at a specified time.</p>
+</dd></dl>
+
+</section>
+<section id="id3">
+<h2>Certificates<a class="headerlink" href="#id3" title="Permalink to this heading">¶</a></h2>
+<span class="target" id="module-pyninja.scheduled.certs"></span><dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.certs.html_body">
+<span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.certs.</span></span><span class="sig-name descname"><span class="pre">html_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#pyninja.scheduled.certs.html_body" title="Permalink to this definition">¶</a></dt>
+<dd><p>Construct the HTML body for the certificate expiry report email.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rows</strong> – A list of tuples containing certificate details (name, expiry date, status, message).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The HTML body for the certificate expiry report email.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.certs.notifier">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.certs.</span></span><span class="sig-name descname"><span class="pre">notifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.scheduled.certs.notifier" title="Permalink to this definition">¶</a></dt>
+<dd><p>Notify the user about expiring certificates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rows</strong> – A list of tuples containing certificate details (name, expiry date, status, message).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.certs.monitor_cert_expiry">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.certs.</span></span><span class="sig-name descname"><span class="pre">monitor_cert_expiry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.scheduled.certs.monitor_cert_expiry" title="Permalink to this definition">¶</a></dt>
+<dd><p>Check for certificates expiring within 10 days and log a warning if any are found.</p>
+</dd></dl>
+
+</section>
+<section id="module-pyninja.scheduled.disks">
+<span id="disks"></span><h2>Disks<a class="headerlink" href="#module-pyninja.scheduled.disks" title="Permalink to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.disks.smart_reasons">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.disks.</span></span><span class="sig-name descname"><span class="pre">smart_reasons</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">drive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Disk</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">AsyncGenerator</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pyninja.scheduled.disks.smart_reasons" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get S.M.A.R.T state failure(s) for a drive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>drive</strong> – smartctl.Disk object.</p>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>AsyncGenerator[str]</em> – Yields strings with failure reasons for a given drive.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.disks.udisk_reasons">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.disks.</span></span><span class="sig-name descname"><span class="pre">udisk_reasons</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">drive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Disk</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">AsyncGenerator</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pyninja.scheduled.disks.udisk_reasons" title="Permalink to this definition">¶</a></dt>
+<dd><p>Get Udisk state failure(s) for a drive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>drive</strong> – udisk.Disk object.</p>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em> – Yields strings with failure reasons for a given drive.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.disks.get_vulnerable_disks">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.disks.</span></span><span class="sig-name descname"><span class="pre">get_vulnerable_disks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">AsyncGenerator</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pyninja.scheduled.disks.get_vulnerable_disks" title="Permalink to this definition">¶</a></dt>
+<dd><p>Yield disks with deterministic indicators of possible failure.</p>
+<p>Only disks with positive failure indicators are yielded.
+Missing or inaccessible SMART data is not itself a failure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Dict[str, Any]</em> – Yields key-value pairs of vulnerable disks’ information.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.disks.html_body">
+<span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.disks.</span></span><span class="sig-name descname"><span class="pre">html_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#pyninja.scheduled.disks.html_body" title="Permalink to this definition">¶</a></dt>
+<dd><p>Construct the HTML body for the disk health alert email.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rows</strong> – A list of dictionaries containing disk details (device, model, reasons).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The HTML body for the disk health alert email.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.disks.notifier">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.disks.</span></span><span class="sig-name descname"><span class="pre">notifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">report</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.scheduled.disks.notifier" title="Permalink to this definition">¶</a></dt>
+<dd><p>Notify the user about expiring certificates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>report</strong> – A list of dictionaries containing disk health details (device, model, reasons).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pyninja.scheduled.disks.monitor_disk_health">
+<em class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pyninja.scheduled.disks.</span></span><span class="sig-name descname"><span class="pre">monitor_disk_health</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pyninja.scheduled.disks.monitor_disk_health" title="Permalink to this definition">¶</a></dt>
+<dd><p>Monitors disk health and notifies with a report.</p>
+</dd></dl>
+
+</section>
+</section>
 <section id="indices-and-tables">
 <h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Permalink to this heading">¶</a></h1>
 <ul class="simple">
@@ -4735,7 +4844,7 @@ that start with a dot (hidden files).</p>
 </li>
 <li><a class="reference internal" href="#pyninja-features">PyNinja - Features</a><ul>
 <li><a class="reference internal" href="#module-pyninja.features.application">Application</a></li>
-<li><a class="reference internal" href="#module-pyninja.features.cert_expiration">Cert Expiration</a></li>
+<li><a class="reference internal" href="#cert-expiration">Cert Expiration</a></li>
 <li><a class="reference internal" href="#id1">Certificates</a></li>
 <li><a class="reference internal" href="#module-pyninja.features.dockerized">Docker</a></li>
 <li><a class="reference internal" href="#module-pyninja.features.operations">Operations</a></li>
@@ -4761,6 +4870,12 @@ that start with a dot (hidden files).</p>
 <li><a class="reference internal" href="#module-pyninja.monitor.drive">Drive</a></li>
 <li><a class="reference internal" href="#module-pyninja.monitor.resources">Resources</a></li>
 <li><a class="reference internal" href="#module-pyninja.monitor.routes">Routes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pyninja-scheduled">PyNinja - Scheduled</a><ul>
+<li><a class="reference internal" href="#module-pyninja.scheduled.background">Background</a></li>
+<li><a class="reference internal" href="#id3">Certificates</a></li>
+<li><a class="reference internal" href="#module-pyninja.scheduled.disks">Disks</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#indices-and-tables">Indices and tables</a></li>

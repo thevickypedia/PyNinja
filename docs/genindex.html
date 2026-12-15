@@ -140,6 +140,8 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="index.html#pyninja.modules.secure.base64_encode">base64_encode() (in module pyninja.modules.secure)</a>
 </li>
+      <li><a href="index.html#pyninja.scheduled.background.bg_task_callback">bg_task_callback() (in module pyninja.scheduled.background)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -229,6 +231,8 @@
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="index.html#pyninja.modules.payloads.ListFiles.directory">directory (pyninja.modules.payloads.ListFiles attribute)</a>
+</li>
+      <li><a href="index.html#pyninja.modules.models.EnvConfig.disk_health_schedule">disk_health_schedule (pyninja.modules.models.EnvConfig attribute)</a>
 </li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.disk_lib">disk_lib (pyninja.modules.models.EnvConfig attribute)</a>
 </li>
@@ -516,6 +520,8 @@
 </li>
       <li><a href="index.html#pyninja.executors.database.get_token">get_token() (in module pyninja.executors.database)</a>
 </li>
+      <li><a href="index.html#pyninja.scheduled.disks.get_vulnerable_disks">get_vulnerable_disks() (in module pyninja.scheduled.disks)</a>
+</li>
       <li><a href="index.html#pyninja.modules.payloads.GetFile">GetFile (class in pyninja.modules.payloads)</a>
 </li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.gmail_pass">gmail_pass (pyninja.modules.models.EnvConfig attribute)</a>
@@ -542,18 +548,22 @@
 </li>
       <li><a href="index.html#pyninja.executors.squire.HealthCheckFilter">HealthCheckFilter (class in pyninja.executors.squire)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="index.html#pyninja.modules.secure.hex_decode">hex_decode() (in module pyninja.modules.secure)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="index.html#pyninja.modules.secure.hex_encode">hex_encode() (in module pyninja.modules.secure)</a>
 </li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.Config.hide_input_in_errors">hide_input_in_errors (pyninja.modules.models.EnvConfig.Config attribute)</a>
 </li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.host_password">host_password (pyninja.modules.models.EnvConfig attribute)</a>
 </li>
-      <li><a href="index.html#pyninja.features.cert_expiration.html_body">html_body() (in module pyninja.features.cert_expiration)</a>
+      <li><a href="index.html#pyninja.scheduled.certs.html_body">html_body() (in module pyninja.scheduled.certs)</a>
+
+      <ul>
+        <li><a href="index.html#pyninja.scheduled.disks.html_body">(in module pyninja.scheduled.disks)</a>
 </li>
+      </ul></li>
       <li><a href="index.html#pyninja.executors.squire.humanize_usage_metrics">humanize_usage_metrics() (in module pyninja.executors.squire)</a>
 </li>
   </ul></td>
@@ -696,8 +706,6 @@
 </li>
         <li><a href="index.html#module-pyninja.features.application">pyninja.features.application</a>
 </li>
-        <li><a href="index.html#module-pyninja.features.cert_expiration">pyninja.features.cert_expiration</a>
-</li>
         <li><a href="index.html#module-pyninja.features.certificates">pyninja.features.certificates</a>
 </li>
         <li><a href="index.html#module-pyninja.features.dockerized">pyninja.features.dockerized</a>
@@ -766,6 +774,12 @@
 </li>
         <li><a href="index.html#module-pyninja.routes.upload">pyninja.routes.upload</a>
 </li>
+        <li><a href="index.html#module-pyninja.scheduled.background">pyninja.scheduled.background</a>
+</li>
+        <li><a href="index.html#module-pyninja.scheduled.certs">pyninja.scheduled.certs</a>
+</li>
+        <li><a href="index.html#module-pyninja.scheduled.disks">pyninja.scheduled.disks</a>
+</li>
         <li><a href="index.html#module-pyninja.startup">pyninja.startup</a>
 </li>
       </ul></li>
@@ -779,9 +793,11 @@
         <li><a href="index.html#pyninja.modules.enums.Cookies.monitor">(pyninja.modules.enums.Cookies attribute)</a>
 </li>
       </ul></li>
-      <li><a href="index.html#pyninja.monitor.routes.monitor_endpoint">monitor_endpoint() (in module pyninja.monitor.routes)</a>
+      <li><a href="index.html#pyninja.scheduled.certs.monitor_cert_expiry">monitor_cert_expiry() (in module pyninja.scheduled.certs)</a>
 </li>
-      <li><a href="index.html#pyninja.features.cert_expiration.monitor_expiry">monitor_expiry() (in module pyninja.features.cert_expiration)</a>
+      <li><a href="index.html#pyninja.scheduled.disks.monitor_disk_health">monitor_disk_health() (in module pyninja.scheduled.disks)</a>
+</li>
+      <li><a href="index.html#pyninja.monitor.routes.monitor_endpoint">monitor_endpoint() (in module pyninja.monitor.routes)</a>
 </li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.monitor_password">monitor_password (pyninja.modules.models.EnvConfig attribute)</a>
 </li>
@@ -803,12 +819,16 @@
 </li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.ninja_port">ninja_port (pyninja.modules.models.EnvConfig attribute)</a>
 </li>
-      <li><a href="index.html#pyninja.features.cert_expiration.notifier">notifier() (in module pyninja.features.cert_expiration)</a>
+      <li><a href="index.html#pyninja.scheduled.certs.notifier">notifier() (in module pyninja.scheduled.certs)</a>
+
+      <ul>
+        <li><a href="index.html#pyninja.scheduled.disks.notifier">(in module pyninja.scheduled.disks)</a>
 </li>
-      <li><a href="index.html#pyninja.modules.enums.MFAOptions.ntfy">ntfy (pyninja.modules.enums.MFAOptions attribute)</a>
-</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="index.html#pyninja.modules.enums.MFAOptions.ntfy">ntfy (pyninja.modules.enums.MFAOptions attribute)</a>
+</li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.ntfy_password">ntfy_password (pyninja.modules.models.EnvConfig attribute)</a>
 </li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.ntfy_topic">ntfy_topic (pyninja.modules.models.EnvConfig attribute)</a>
@@ -907,13 +927,6 @@
 </li>
       </ul></li>
       <li>
-    pyninja.features.cert_expiration
-
-      <ul>
-        <li><a href="index.html#module-pyninja.features.cert_expiration">module</a>
-</li>
-      </ul></li>
-      <li>
     pyninja.features.certificates
 
       <ul>
@@ -990,8 +1003,6 @@
         <li><a href="index.html#module-pyninja.modules.models">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     pyninja.modules.rate_limit
 
@@ -1006,6 +1017,8 @@
         <li><a href="index.html#module-pyninja.modules.secure">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     pyninja.modules.tree
 
@@ -1154,6 +1167,27 @@
 </li>
       </ul></li>
       <li>
+    pyninja.scheduled.background
+
+      <ul>
+        <li><a href="index.html#module-pyninja.scheduled.background">module</a>
+</li>
+      </ul></li>
+      <li>
+    pyninja.scheduled.certs
+
+      <ul>
+        <li><a href="index.html#module-pyninja.scheduled.certs">module</a>
+</li>
+      </ul></li>
+      <li>
+    pyninja.scheduled.disks
+
+      <ul>
+        <li><a href="index.html#module-pyninja.scheduled.disks">module</a>
+</li>
+      </ul></li>
+      <li>
     pyninja.startup
 
       <ul>
@@ -1246,11 +1280,13 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="index.html#pyninja.features.operations.safe_metric">safe_metric() (in module pyninja.features.operations)</a>
+</li>
       <li><a href="index.html#pyninja.modules.tree.Tree.scan">scan() (pyninja.modules.tree.Tree method)</a>
 </li>
       <li><a href="index.html#pyninja.modules.models.CertScan.schedule">schedule (pyninja.modules.models.CertScan attribute)</a>
 </li>
-      <li><a href="index.html#pyninja.features.cert_expiration.scheduler">scheduler() (in module pyninja.features.cert_expiration)</a>
+      <li><a href="index.html#pyninja.scheduled.background.scheduler">scheduler() (in module pyninja.scheduled.background)</a>
 </li>
       <li><a href="index.html#pyninja.modules.models.RateLimit.seconds">seconds (pyninja.modules.models.RateLimit attribute)</a>
 </li>
@@ -1294,16 +1330,18 @@
 </li>
       <li><a href="index.html#pyninja.modules.models.EnvConfig.smart_lib">smart_lib (pyninja.modules.models.EnvConfig attribute)</a>
 </li>
+      <li><a href="index.html#pyninja.scheduled.disks.smart_reasons">smart_reasons() (in module pyninja.scheduled.disks)</a>
+</li>
       <li><a href="index.html#pyninja.main.start">start() (in module pyninja.main)</a>
 </li>
       <li><a href="index.html#pyninja.modules.enums.APIEndpoints.start_app">start_app (pyninja.modules.enums.APIEndpoints attribute)</a>
 </li>
       <li><a href="index.html#pyninja.features.application.start_app">start_app() (in module pyninja.features.application)</a>
 </li>
-      <li><a href="index.html#pyninja.routes.namespace.start_application">start_application() (in module pyninja.routes.namespace)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="index.html#pyninja.routes.namespace.start_application">start_application() (in module pyninja.routes.namespace)</a>
+</li>
       <li><a href="index.html#pyninja.features.dockerized.start_container">start_container() (in module pyninja.features.dockerized)</a>
 </li>
       <li><a href="index.html#pyninja.modules.enums.APIEndpoints.start_docker_container">start_docker_container (pyninja.modules.enums.APIEndpoints attribute)</a>
@@ -1402,6 +1440,8 @@
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="index.html#pyninja.scheduled.disks.udisk_reasons">udisk_reasons() (in module pyninja.scheduled.disks)</a>
+</li>
       <li><a href="index.html#pyninja.features.zipper.unarchive">unarchive() (in module pyninja.features.zipper)</a>
 </li>
       <li><a href="index.html#pyninja.modules.enums.Templates.unauthorized">unauthorized (pyninja.modules.enums.Templates attribute)</a>
